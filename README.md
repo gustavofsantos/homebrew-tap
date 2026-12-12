@@ -27,11 +27,10 @@ Morgan.app is not signed, so the formula builds it on your Mac (Rust, Node and p
 dependencies). On Linux it builds only the `morgan` command.
 
 ```sh
-brew install --HEAD gustavofsantos/tap/morgan
+brew install gustavofsantos/tap/morgan
 ln -sfn "$(brew --prefix)/opt/morgan/Morgan.app" /Applications/Morgan.app
 claude mcp add --scope user morgan -- morgan mcp
 ```
 
-`--HEAD` builds the newest commit on `develop`. Once a release is tagged, the formula gets a stable
-`url` (tag and commit) and plain `brew install gustavofsantos/tap/morgan` builds that release; the
-release steps are in Morgan's `AGENTS.md`.
+The formula builds one release (a `v*` tag on `main`); `brew upgrade morgan` moves to the next one
+once the formula points at it. The release steps are in Morgan's `AGENTS.md`.

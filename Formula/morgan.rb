@@ -1,11 +1,12 @@
 # Morgan.app is not signed, so the formula builds it on your Mac instead of downloading it.
-# Until the first release with tools/install-from-source.sh is tagged, install with --HEAD.
-# Each release adds or moves the stable source here:
-#   url "https://github.com/gustavofsantos/morgan.git", tag: "vX.Y.Z", revision: "<full commit sha>"
+# Each Morgan release moves `url` to its tag and commit (Morgan's AGENTS.md, "Versions and releases").
 class Morgan < Formula
   desc "Boards of notes for you and your AI agents"
   homepage "https://github.com/gustavofsantos/morgan"
-  head "https://github.com/gustavofsantos/morgan.git", branch: "develop"
+  url "https://github.com/gustavofsantos/morgan.git",
+      tag:      "v0.3.1",
+      revision: "0aa2adb745857458bc7c41f71394e077aa6e074f"
+  head "https://github.com/gustavofsantos/morgan.git", branch: "main"
 
   depends_on "rust" => :build
 
