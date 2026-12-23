@@ -34,3 +34,15 @@ claude mcp add --scope user morgan -- morgan mcp
 
 The formula builds one release (a `v*` tag on `main`); `brew upgrade morgan` moves to the next one
 once the formula points at it. The release steps are in Morgan's `AGENTS.md`.
+
+## Morgan Issues
+
+An issue tracker for you and your local agents, the first app of Morgan V4. It has no release yet, so
+the formula builds the `v4-develop` branch on your Mac (Rust comes as a build dependency). The
+repository is private: git needs access to it (`gh auth setup-git`).
+
+```sh
+brew install --HEAD gustavofsantos/tap/morgan-issues
+ln -sfn "$(brew --prefix)/opt/morgan-issues/Morgan Issues.app" "/Applications/Morgan Issues.app"
+brew upgrade --fetch-HEAD morgan-issues
+```
