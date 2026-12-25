@@ -6,7 +6,7 @@ class Morgan < Formula
   url "https://github.com/gustavofsantos/morgan.git",
       tag:      "v0.3.1",
       revision: "0aa2adb745857458bc7c41f71394e077aa6e074f"
-  head "https://github.com/gustavofsantos/morgan.git", branch: "main"
+  head "https://github.com/gustavofsantos/morgan.git", branch: "develop"
 
   depends_on "rust" => :build
 
