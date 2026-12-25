@@ -38,7 +38,7 @@ once the formula points at it. The release steps are in Morgan's `AGENTS.md`.
 ## Morgan Issues
 
 An issue tracker for you and your local agents, the first app of Morgan V4. It has no release yet, so
-the formula builds the `v4-develop` branch on your Mac (Rust comes as a build dependency). The
+the formula builds the `main` branch on your Mac (Rust comes as a build dependency). The
 repository is private: git needs access to it (`gh auth setup-git`).
 
 ```sh

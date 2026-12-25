@@ -4,7 +4,7 @@
 class MorganIssues < Formula
   desc "Issues for you and your local agents, with the mi command"
   homepage "https://github.com/gustavofsantos/morgan"
-  head "https://github.com/gustavofsantos/morgan.git", branch: "v4-develop"
+  head "https://github.com/gustavofsantos/morgan.git", branch: "main"
 
   depends_on "rust" => :build
   depends_on :macos
