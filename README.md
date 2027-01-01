@@ -50,11 +50,15 @@ brew upgrade --fetch-HEAD morgan-issues
 ## mem1
 
 [mem1](https://github.com/gustavofsantos/mem1) is a long-term memory for you and your coding agents.
-The command is `m1`. It has no release yet, so the formula builds the `main` branch (Go comes as a
-build dependency).
+The command is `m1`. The formula uses prebuilt archives for Intel and ARM64 on macOS and Linux.
 
 ```sh
-brew install --HEAD gustavofsantos/tap/mem1
+brew install gustavofsantos/tap/mem1
 m1 guide
-brew upgrade --fetch-HEAD mem1
+```
+
+After a release of mem1 is published, this moves the formula to it:
+
+```sh
+gh workflow run mem1.yml -R gustavofsantos/homebrew-tap
 ```

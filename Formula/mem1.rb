@@ -1,14 +1,45 @@
-# mem1 has no release yet, so this formula only builds the branch: `brew install --HEAD`.
+# The workflow mem1.yml changes `version` and the digests after each release of mem1.
 class Mem1 < Formula
   desc "Long-term memory for you and your coding agents, with the m1 command"
   homepage "https://github.com/gustavofsantos/mem1"
-  head "https://github.com/gustavofsantos/mem1.git", branch: "main"
+  version "0.0.0"
+  license "MIT"
 
-  depends_on "go" => :build
+  on_macos do
+    on_arm do
+      url "https://github.com/gustavofsantos/mem1/releases/download/v#{version}/mem1-#{version}-darwin-arm64.tar.gz"
+      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # darwin-arm64
+    end
+    on_intel do
+      url "https://github.com/gustavofsantos/mem1/releases/download/v#{version}/mem1-#{version}-darwin-amd64.tar.gz"
+      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # darwin-amd64
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/gustavofsantos/mem1/releases/download/v#{version}/mem1-#{version}-linux-arm64.tar.gz"
+      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # linux-arm64
+    end
+    on_intel do
+      url "https://github.com/gustavofsantos/mem1/releases/download/v#{version}/mem1-#{version}-linux-amd64.tar.gz"
+      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # linux-amd64
+    end
+  end
+
+  head do
+    url "https://github.com/gustavofsantos/mem1.git", branch: "main"
+    depends_on "go" => :build
+  end
 
   def install
-    ENV["CGO_ENABLED"] = "0"
-    system "go", "build", *std_go_args(output: bin/"m1", ldflags: "-s -w"), "./cmd/m1"
+    if build.head?
+      ENV["CGO_ENABLED"] = "0"
+      system "go", "build", *std_go_args(output: bin/"m1", ldflags: "-s -w"), "./cmd/m1"
+    else
+      bin.install "m1"
+      prefix.install "THIRD_PARTY_LICENSES"
+    end
   end
 
   def caveats
@@ -19,6 +50,7 @@ class Mem1 < Formula
   end
 
   test do
+    assert_equal "m1 #{version}", shell_output("#{bin}/m1 --version").strip unless build.head?
     # The pages of the guide do not start the daemon.
     assert_match "m1 add - save a memory", shell_output("#{bin}/m1 guide add")
   end
