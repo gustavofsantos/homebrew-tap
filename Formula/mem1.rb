@@ -2,28 +2,28 @@
 class Mem1 < Formula
   desc "Long-term memory for you and your coding agents, with the m1 command"
   homepage "https://github.com/gustavofsantos/mem1"
-  version "0.0.0"
+  version "1.0.0"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/gustavofsantos/mem1/releases/download/v#{version}/mem1-#{version}-darwin-arm64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # darwin-arm64
+      sha256 "733c2b9f7c4c6b72c6be3197a97b85607e4d725974a2d7b1047dd2893316d6f1" # darwin-arm64
     end
     on_intel do
       url "https://github.com/gustavofsantos/mem1/releases/download/v#{version}/mem1-#{version}-darwin-amd64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # darwin-amd64
+      sha256 "4daa9faa5c3e18dfc5d579bae808d0ff7d976ac6f420a3f72474e3ccc2b8a3fd" # darwin-amd64
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/gustavofsantos/mem1/releases/download/v#{version}/mem1-#{version}-linux-arm64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # linux-arm64
+      sha256 "93764bf888061737f8eb7ef9f9088731d9697a14e1fb795bc7132d946bfc025d" # linux-arm64
     end
     on_intel do
       url "https://github.com/gustavofsantos/mem1/releases/download/v#{version}/mem1-#{version}-linux-amd64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # linux-amd64
+      sha256 "5af711de97ffdd3b099ba193e800cfd6e38097f665be084ee7345b5fcf9e6452" # linux-amd64
     end
   end
 
