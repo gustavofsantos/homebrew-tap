@@ -46,3 +46,15 @@ brew install --HEAD gustavofsantos/tap/morgan-issues
 ln -sfn "$(brew --prefix)/opt/morgan-issues/Morgan Issues.app" "/Applications/Morgan Issues.app"
 brew upgrade --fetch-HEAD morgan-issues
 ```
+
+## mem1
+
+[mem1](https://github.com/gustavofsantos/mem1) is a long-term memory for you and your coding agents.
+The command is `m1`. It has no release yet, so the formula builds the `main` branch (Go comes as a
+build dependency).
+
+```sh
+brew install --HEAD gustavofsantos/tap/mem1
+m1 guide
+brew upgrade --fetch-HEAD mem1
+```
