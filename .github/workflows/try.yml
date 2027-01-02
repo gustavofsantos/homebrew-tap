@@ -1,0 +1,23 @@
+name: Try i5
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+          brew tap-new --no-git local/test
+          cp Formula/i5.rb "$(brew --repository local/test)/Formula/"
+          brew style local/test/i5
+          brew install --HEAD local/test/i5
+          brew test --HEAD local/test/i5
