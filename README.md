@@ -62,3 +62,19 @@ After a release of mem1 is published, this moves the formula to it:
 ```sh
 gh workflow run mem1.yml -R gustavofsantos/homebrew-tap
 ```
+
+## i5
+
+[i5](https://github.com/gustavofsantos/issues) is a small issue tracker for the terminal, shared by you
+and your coding agents. The formula uses prebuilt archives for Intel and ARM64 on macOS and Linux.
+
+```sh
+brew install gustavofsantos/tap/i5
+i5 guide
+```
+
+After a release of i5 is published, this moves the formula to it:
+
+```sh
+gh workflow run i5.yml -R gustavofsantos/homebrew-tap
+```

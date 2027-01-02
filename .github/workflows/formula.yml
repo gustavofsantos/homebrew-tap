@@ -1,0 +1,85 @@
+# Moves a formula to the latest release of its repository. mem1.yml and i5.yml
+# call this.
+name: Update a formula
+on:
+  workflow_call:
+    inputs:
+      formula:
+        type: string
+        required: true
+      repository:
+        type: string
+        required: true
+permissions:
+  contents: read
+env:
+  FORMULA: ${{ inputs.formula }}
+  REPOSITORY: ${{ inputs.repository }}
+jobs:
+  formula:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.update.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view -R "$REPOSITORY" --json tagName --jq .tagName)
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$tag is not a version"; exit 1; }
+          gh release download "$tag" -R "$REPOSITORY" -p '*.tar.gz' -D "$RUNNER_TEMP/dist"
+          # Each archive was built by the release workflow of its repository, from this tag.
+          for file in "$RUNNER_TEMP"/dist/*; do
+            gh attestation verify "$file" -R "$REPOSITORY" --source-ref "refs/tags/$tag" \
+              --signer-workflow "$REPOSITORY/.github/workflows/release.yml"
+          done
+          ./update-formula.sh "$FORMULA" "${tag#v}" "$RUNNER_TEMP/dist"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: formula
+          path: Formula/${{ inputs.formula }}.rb
+
+  # Runs the new version, so it can only read.
+  test:
+    needs: formula
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: formula
+      - run: |
+          PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+          brew tap-new --no-git local/test
+          cp "$FORMULA.rb" "$(brew --repository local/test)/Formula/"
+          brew install "local/test/$FORMULA"
+          brew test "local/test/$FORMULA"
+
+  commit:
+    needs: [formula, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: formula
+          path: Formula
+      - env:
+          VERSION: ${{ needs.formula.outputs.version }}
+        run: |
+          git diff --quiet && { echo "The formula is already at $VERSION"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$FORMULA $VERSION" "Formula/$FORMULA.rb"
+          git push

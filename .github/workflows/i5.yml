@@ -1,0 +1,15 @@
+# Moves the i5 formula to the latest release. Run it after you publish one:
+#   gh workflow run i5.yml -R gustavofsantos/homebrew-tap
+name: Update i5
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: formula # both push to main
+jobs:
+  update:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/formula.yml
+    with:
+      formula: i5
+      repository: gustavofsantos/issues
