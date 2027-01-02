@@ -5,6 +5,11 @@ class I5 < Formula
   version "0.1.0"
   license "Apache-2.0"
 
+  head do
+    url "https://github.com/gustavofsantos/issues.git", branch: "main"
+    depends_on "go" => :build
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/gustavofsantos/issues/releases/download/v#{version}/i5-#{version}-darwin-arm64.tar.gz"
@@ -25,11 +30,6 @@ class I5 < Formula
       url "https://github.com/gustavofsantos/issues/releases/download/v#{version}/i5-#{version}-linux-amd64.tar.gz"
       sha256 "0000000000000000000000000000000000000000000000000000000000000000" # linux-amd64
     end
-  end
-
-  head do
-    url "https://github.com/gustavofsantos/issues.git", branch: "main"
-    depends_on "go" => :build
   end
 
   def install
