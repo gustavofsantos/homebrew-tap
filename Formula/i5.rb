@@ -13,22 +13,22 @@ class I5 < Formula
   on_macos do
     on_arm do
       url "https://github.com/gustavofsantos/issues/releases/download/v#{version}/i5-#{version}-darwin-arm64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # darwin-arm64
+      sha256 "a9e291df3704aaab92188a3e3f75d6dfac1f8e8bdfcdd6cc402cdc233ba3c48a" # darwin-arm64
     end
     on_intel do
       url "https://github.com/gustavofsantos/issues/releases/download/v#{version}/i5-#{version}-darwin-amd64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # darwin-amd64
+      sha256 "4e8d648c8c6f784cc5feaa062b587bef85c1f42148133f5382ca41b31900ac67" # darwin-amd64
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/gustavofsantos/issues/releases/download/v#{version}/i5-#{version}-linux-arm64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # linux-arm64
+      sha256 "4b3e5c222f36bdb941134b73782433bb829a30188c45de0b1db1f388852baa1b" # linux-arm64
     end
     on_intel do
       url "https://github.com/gustavofsantos/issues/releases/download/v#{version}/i5-#{version}-linux-amd64.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000" # linux-amd64
+      sha256 "61886be83c95366efd56f9f97e357f6c040d3cfacfd0ff78188d4c07f1cbccca" # linux-amd64
     end
   end
 
